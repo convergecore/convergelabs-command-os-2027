@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ConvergeLABS Command OS 2027
 
-## Getting Started
+**Business Intelligence & Operations Control Center** para o workspace inicial **RealHype** — Direct Commerce, Instagram Sales e CTT Portugal.
 
-First, run the development server:
+Este repositório é um protótipo Next.js paralelo ao dashboard Streamlit existente. Não substitui, importa ou modifica o projeto anterior.
+
+> [!IMPORTANT]
+> Todos os dados, nomes, pedidos, leads, trackings, campanhas, users, eventos e respostas do AI Layer são fictícios. Não existe ligação ao Neon, Instagram, CTT ou a qualquer modelo de IA.
+
+## Stack
+
+- Next.js 16 com App Router
+- React 19 e TypeScript
+- Tailwind CSS 4
+- shadcn/ui (Base UI)
+- lucide-react
+- Recharts
+- TanStack Table
+
+## Como correr localmente
+
+Requisitos: Node.js 24 LTS e npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Atalhos e interações:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `Ctrl+K` ou `Cmd+K`: abre a Command Palette;
+- botão com ícone de bot: abre o ConvergeLABS AI Layer;
+- sidebar: alterna entre Pulse, Sell, Ship, Stock, Growth, Intel e Admin;
+- ações operacionais exibem somente feedback local simulado.
 
-## Learn More
+## Validação
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy na Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Publique este diretório num repositório Git independente.
+2. Na Vercel, escolha **Add New → Project** e importe o repositório.
+3. Mantenha o preset **Next.js**, build command `npm run build` e output automático.
+4. Não configure variáveis de ambiente nesta sprint; o protótipo não usa secrets.
+5. Faça o deploy e valide as sete superfícies em desktop e mobile.
 
-## Deploy on Vercel
+## Visão do produto
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Pulse:** War Room, AI Brief heurístico, sinais, funil, lucro e semáforo de escala.
+- **Sell:** filas SDR, temperatura explicável e drafts que exigem aprovação humana.
+- **Ship:** pipeline CTT, validação de morada, tracking e score de risco mockados.
+- **Stock:** inventário, days of stock, capital parado e decisão por SKU.
+- **Growth:** custo por conversa/pedido, ROAS real e deteção de falso positivo.
+- **Intel:** briefing narrativo, Pareto, forecast, heatmap e lucro real por SKU.
+- **Admin:** workspace, roles, audit/event logs e system health simulados.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Próximo passo: conectar Neon com segurança
+
+Esta sprint não inclui essa ligação. A fase seguinte deve:
+
+1. definir o modelo de dados e migrações aditivas, sem apagar dados existentes;
+2. usar uma camada server-only no App Router para acesso ao banco;
+3. guardar a connection string apenas em variáveis protegidas da Vercel;
+4. implementar autenticação e RBAC no servidor antes de qualquer mutação;
+5. validar transações de inventário para impedir stock negativo;
+6. substituir os exports de `src/lib/mock-data.ts` por repositórios tipados, mantendo estados vazios/erro/loading.
+
+Nunca expor credenciais em componentes Client, `NEXT_PUBLIC_*`, logs, commits ou payloads do browser.
+
+## Roadmap de migração do Streamlit
+
+1. **Paridade visual e de informação:** validar vocabulário, KPIs e fluxos com o prototype.
+2. **Read-only:** ligar Next.js ao Neon para consultas, mantendo Streamlit como sistema operacional.
+3. **Auth e RBAC:** migrar login e permissões partner/sdr para uma camada server-side profissional.
+4. **Mutações seguras:** leads, pedidos e movimentos de stock com auditoria e idempotência.
+5. **Integrações oficiais:** CTT e Instagram apenas por APIs autorizadas; nunca scraping.
+6. **Cutover gradual:** executar os dois produtos em paralelo, comparar resultados e desligar o Streamlit somente após aceite.
+
+## Limitações atuais
+
+- estado mantido apenas no browser durante a sessão;
+- sem autenticação real;
+- sem API, base de dados ou persistência;
+- gráficos e cálculos usam um dataset fixo e fictício;
+- botões de enviar, criar pedido, etiqueta e exportação não produzem efeitos externos;
+- AI Layer é um conjunto transparente de respostas mockadas.
+
+## Estrutura
+
+```text
+src/
+├── app/
+├── components/
+│   ├── ui/
+│   ├── app-shell.tsx
+│   ├── sidebar.tsx
+│   ├── topbar.tsx
+│   ├── command-palette.tsx
+│   └── ai-layer.tsx
+├── features/
+│   ├── pulse/
+│   ├── sell/
+│   ├── ship/
+│   ├── stock/
+│   ├── growth/
+│   ├── intel/
+│   └── admin/
+└── lib/
+    ├── mock-data.ts
+    ├── calculations.ts
+    ├── format.ts
+    └── types.ts
+```
