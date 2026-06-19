@@ -5,7 +5,9 @@
 Este repositório é um protótipo Next.js paralelo ao dashboard Streamlit existente. Não substitui, importa ou modifica o projeto anterior.
 
 > [!IMPORTANT]
-> Todos os dados, nomes, pedidos, leads, trackings, campanhas, users, eventos e respostas do AI Layer são fictícios. Não existe ligação ao Neon, Instagram, CTT ou a qualquer modelo de IA.
+> Todos os dados, nomes, pedidos, leads, trackings, campanhas, users, eventos e respostas do AI Layer são fictícios. Não existe autenticação real nem ligação ao Neon, Instagram, CTT ou a qualquer modelo de IA. Nunca use dados reais neste deploy.
+
+O handoff técnico, riscos e roadmap estão em [`docs/AI_HANDOFF_CONVERGELABS_COMMAND_OS_2027.md`](docs/AI_HANDOFF_CONVERGELABS_COMMAND_OS_2027.md).
 
 ## Stack
 
@@ -46,7 +48,7 @@ npm run build
 
 1. Publique este diretório num repositório Git independente.
 2. Na Vercel, escolha **Add New → Project** e importe o repositório.
-3. Mantenha o preset **Next.js**, build command `npm run build` e output automático.
+3. A Vercel deteta Next.js automaticamente; mantenha o preset **Next.js**, build command `npm run build` e output automático. Não é necessário um `vercel.json` nesta fase.
 4. Não configure variáveis de ambiente nesta sprint; o protótipo não usa secrets.
 5. Faça o deploy e valide as sete superfícies em desktop e mobile.
 
